@@ -1,0 +1,83 @@
+/* Efek custom yang tidak ada di Tailwind. Tailwind sendiri dipakai langsung di index.html */
+
+html { scroll-behavior: smooth; }
+
+/* Latar krem hangat dengan dua "cahaya" lembut */
+body {
+  background-color: #FAF3E6;
+  background-image:
+    radial-gradient(circle at 10% 5%, rgba(255,210,63,.35), transparent 40%),
+    radial-gradient(circle at 95% 30%, rgba(255,158,192,.30), transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism halus */
+.glass {
+  background: rgba(255,255,255,.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.8);
+  box-shadow: 0 10px 30px rgba(23,20,31,.07);
+}
+
+/* Navbar */
+.nav-link { display:flex; align-items:center; gap:.35rem; padding:.55rem .8rem; border-radius:9999px; transition:.25s; }
+.nav-link:hover { background: rgba(23,20,31,.08); }
+.nav-link.active { background:#17141F; color:#FAF3E6; }
+
+/* Scroll reveal: kelas .in ditambahkan oleh script.js */
+.reveal { opacity:0; transform:translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity:1; transform:none; }
+
+/* Marquee: geser 50% lalu ulang (karena isinya digandakan) */
+.marquee-track { display:flex; width:max-content; animation: marquee 30s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Kursor typing */
+.cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity:0; } }
+
+/* Kabel LAN di hero */
+.wire { flex:1; height:12rem; border-radius:9999px; background:var(--c); cursor:pointer;
+        transition: transform .25s cubic-bezier(.3,1.6,.5,1); box-shadow: inset -3px 0 0 rgba(0,0,0,.12); }
+.wire.stripe { background: repeating-linear-gradient(180deg, var(--c) 0 12px, #fff 12px 24px); }
+.wire:hover, .wire.on { transform: translateY(-16px) scaleX(1.1); }
+
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px) rotate(2deg); } }
+
+/* Bar skill */
+.bar-bg { height:.6rem; border-radius:9999px; background:rgba(23,20,31,.1); margin-top:1.25rem; overflow:hidden; }
+.bar { height:100%; width:0; border-radius:9999px; background:#3B4BFF; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+
+.badge { background:#fff; border:1px solid rgba(23,20,31,.1); border-radius:9999px; padding:.4rem .9rem; }
+
+/* Tombol filter */
+.chip { padding:.55rem 1.2rem; border-radius:9999px; font-weight:700; background:rgba(255,255,255,.7); transition:.2s; }
+.chip:hover { background:#FFD23F; }
+.chip.active { background:#17141F; color:#FAF3E6; }
+
+/* Kartu proyek: miring berlawanan arah saat di-hover */
+.pcard { transition: transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .35s; cursor:pointer; text-align:left; }
+.pcard:hover, .pcard:focus-visible { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 0 20px 40px rgba(23,20,31,.15); }
+.pcard:nth-child(even):hover { transform: translateY(-8px) rotate(1.5deg); }
+
+/* Input form */
+.field { width:100%; background:rgba(255,255,255,.8); border:1px solid rgba(23,20,31,.12); border-radius:1rem; padding:.9rem 1rem; outline:none; }
+.field:focus { border-color:#3B4BFF; box-shadow:0 0 0 3px rgba(59,75,255,.2); }
+
+/* Tombol magnetik: pergerakannya diatur script.js */
+.magnetic { display:inline-block; transition: transform .2s ease-out; text-align:center; }
+
+/* Modal */
+#modal.open { display:flex; }
+.modal-in { animation: pop .35s cubic-bezier(.2,1.2,.4,1); }
+@keyframes pop { from { opacity:0; transform: scale(.9) translateY(20px); } }
+
+a:focus-visible, button:focus-visible { outline:3px solid #3B4BFF; outline-offset:2px; }
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+  .reveal { opacity:1; transform:none; }
+}

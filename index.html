@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nizam Abdul Hafidz | Portofolio TKJ</title>
+  <meta name="description" content="Portofolio Nizam Abdul Hafidz, siswa SMK Teknik Komputer dan Jaringan. Wi-Fi, kabel LAN, perakitan PC.">
+  <link rel="icon" href="assets/favicon.svg">
+
+  <!-- Font Google: Space Grotesk (judul) + Plus Jakarta Sans (teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind via CDN (tanpa build, langsung jalan di Vercel) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Palet warna & font. Ubah hex di sini untuk ganti tema seluruh website.
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['"Plus Jakarta Sans"','sans-serif'], display: ['"Space Grotesk"','sans-serif'] },
+      colors: { cream:'#FAF3E6', ink:'#17141F', cobalt:'#3B4BFF', sun:'#FFD23F', blush:'#FF9EC0', mint:'#8EE3C2' }
+    }}};
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-sans text-ink antialiased">
+
+<!-- ===== NAVBAR MENGAMBANG (di bawah layar, nyaman untuk jempol di HP) ===== -->
+<nav class="glass fixed bottom-4 left-1/2 -translate-x-1/2 z-50 rounded-full p-1.5 flex gap-1 text-sm font-medium">
+  <a href="#home"    class="nav-link">🏠<span class="hidden sm:inline">Home</span></a>
+  <a href="#about"   class="nav-link">👋<span class="hidden sm:inline">Tentang</span></a>
+  <a href="#skills"  class="nav-link">🛠️<span class="hidden sm:inline">Skill</span></a>
+  <a href="#projects" class="nav-link">📁<span class="hidden sm:inline">Proyek</span></a>
+  <a href="#pkl"     class="nav-link">🏢<span class="hidden sm:inline">PKL</span></a>
+  <a href="#contact" class="nav-link">✉️<span class="hidden sm:inline">Kontak</span></a>
+</nav>
+
+<main class="max-w-6xl mx-auto px-5">
+
+<!-- ===== HERO ===== -->
+<section id="home" class="min-h-screen grid md:grid-cols-2 gap-10 items-center py-16">
+  <div>
+    <!-- Status ketersediaan: titik hijau berkedip -->
+    <span class="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium">
+      <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-70 animate-ping"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500"></span></span>
+      Open to Internship / Freelance
+    </span>
+    <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1.02] mt-6 tracking-tight">Nizam Abdul Hafidz</h1>
+    <!-- Teks diketik otomatis oleh script.js (ubah daftar kalimat di sana) -->
+    <p class="text-xl sm:text-2xl mt-4 h-16 sm:h-auto">Siswa TKJ, <span id="typed" class="font-bold text-cobalt"></span><span class="cursor text-cobalt">|</span></p>
+    <p class="mt-4 max-w-md text-ink/70">Saya menyiapkan Wi-Fi, merapikan kabel LAN, dan merakit PC sampai menyala. Pengalaman PKL di BBGTK Jabar, bagian BMN.</p>
+    <div class="flex flex-wrap gap-3 mt-8">
+      <a href="#projects" class="magnetic bg-ink text-cream rounded-full px-7 py-3.5 font-bold">Lihat proyek</a>
+      <!-- Taruh file CV kamu di assets/CV-Nizam.pdf -->
+      <a href="assets/CV-Nizam.pdf" download class="magnetic glass rounded-full px-7 py-3.5 font-bold">Unduh CV</a>
+    </div>
+  </div>
+
+  <!-- Elemen interaktif: 8 kabel LAN urutan T568B. Sentuh/hover kabelnya! -->
+  <div class="relative">
+    <div class="glass rounded-[2.5rem] p-6 sm:p-8 rotate-2 float">
+      <div class="flex justify-between gap-2 sm:gap-3" id="wires">
+        <div class="wire stripe" style="--c:#FF8A1F" data-name="Pin 1: putih-oranye"></div>
+        <div class="wire" style="--c:#FF8A1F" data-name="Pin 2: oranye"></div>
+        <div class="wire stripe" style="--c:#22A05A" data-name="Pin 3: putih-hijau"></div>
+        <div class="wire" style="--c:#2B6BFF" data-name="Pin 4: biru"></div>
+        <div class="wire stripe" style="--c:#2B6BFF" data-name="Pin 5: putih-biru"></div>
+        <div class="wire" style="--c:#22A05A" data-name="Pin 6: hijau"></div>
+        <div class="wire stripe" style="--c:#8B5A2B" data-name="Pin 7: putih-coklat"></div>
+        <div class="wire" style="--c:#8B5A2B" data-name="Pin 8: coklat"></div>
+      </div>
+      <p id="wireLabel" class="mt-5 text-center font-display font-medium">Sentuh kabelnya. Ini urutan crimping T568B.</p>
+    </div>
+    <span class="absolute -top-4 -left-2 bg-sun rounded-2xl px-4 py-2 font-bold -rotate-6 shadow-lg">🛜 Wi-Fi</span>
+    <span class="absolute -bottom-4 right-2 bg-mint rounded-2xl px-4 py-2 font-bold rotate-3 shadow-lg">🖥️ Rakit PC</span>
+  </div>
+</section>
+</main>
+
+<!-- ===== MARQUEE SKILL (teks berjalan, miring sedikit biar tidak kaku) ===== -->
+<div class="bg-cobalt text-cream -rotate-1 py-4 overflow-hidden my-6">
+  <div class="marquee-track font-display text-2xl sm:text-3xl font-bold whitespace-nowrap">
+    <!-- Isi dua kali supaya loop mulus -->
+    <span>Konfigurasi Wi-Fi ✦ Crimping Kabel LAN ✦ Perakitan PC ✦ Troubleshooting ✦ Pendataan BMN ✦&nbsp;</span>
+    <span>Konfigurasi Wi-Fi ✦ Crimping Kabel LAN ✦ Perakitan PC ✦ Troubleshooting ✦ Pendataan BMN ✦&nbsp;</span>
+  </div>
+</div>
+
+<main class="max-w-6xl mx-auto px-5">
+
+<!-- ===== ABOUT: BENTO GRID ===== -->
+<section id="about" class="py-20">
+  <h2 class="font-display font-bold text-4xl sm:text-5xl mb-10 reveal">Sedikit tentang saya</h2>
+  <!-- grid 4 kolom di desktop, 2 kolom di HP. col-span / row-span mengatur ukuran kartu -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:auto-rows-[10rem]">
+    <div class="glass reveal col-span-2 md:row-span-2 rounded-3xl p-7 flex flex-col justify-between">
+      <p class="text-lg leading-relaxed">Halo, saya <b>Nizam</b>. Saya suka hal-hal yang <b>tersambung</b>: dari kabel yang rapi sampai sinyal Wi-Fi yang stabil. Saya belajar dengan praktik langsung dan senang kalau perangkat yang tadinya mati akhirnya menyala.</p>
+      <span class="text-4xl">🔧</span>
+    </div>
+    <div class="reveal bg-sun rounded-3xl p-5 flex flex-col justify-between">
+      <span class="text-3xl">🎓</span><p class="font-display font-bold text-lg leading-tight">SMK jurusan Teknik Komputer &amp; Jaringan</p>
+    </div>
+    <div class="reveal bg-mint rounded-3xl p-5 flex flex-col justify-between">
+      <span class="text-3xl">🏢</span><p class="font-display font-bold text-lg leading-tight">PKL di BBGTK Jabar</p>
+    </div>
+    <div class="reveal bg-cobalt text-cream col-span-2 rounded-3xl p-6 flex items-center">
+      <p class="font-display text-xl sm:text-2xl font-medium">"Kabel yang rapi hari ini, jaringan yang stabil besok."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS: BENTO + BADGE ===== -->
+<section id="skills" class="py-20">
+  <h2 class="font-display font-bold text-4xl sm:text-5xl mb-10 reveal">Skill &amp; tools</h2>
+  <div class="grid md:grid-cols-3 gap-4">
+    <!-- data-level = persentase bar (ubah angkanya sesuai kemampuanmu) -->
+    <div class="glass reveal md:col-span-2 rounded-3xl p-7">
+      <span class="text-4xl">🛜</span>
+      <h3 class="font-display font-bold text-2xl mt-3">Konfigurasi dasar Wi-Fi</h3>
+      <p class="text-ink/70 mt-1">Mengatur SSID, password, keamanan, dan penempatan access point.</p>
+      <div class="bar-bg"><div class="bar" data-level="80"></div></div>
+    </div>
+    <div class="reveal bg-blush rounded-3xl p-7">
+      <span class="text-4xl">🔌</span>
+      <h3 class="font-display font-bold text-2xl mt-3">Crimping kabel LAN</h3>
+      <p class="mt-1">Straight &amp; cross, dites dengan LAN tester.</p>
+      <div class="bar-bg !bg-white/50"><div class="bar" data-level="90"></div></div>
+    </div>
+    <div class="reveal bg-sun rounded-3xl p-7">
+      <span class="text-4xl">🖥️</span>
+      <h3 class="font-display font-bold text-2xl mt-3">Perakitan PC</h3>
+      <p class="mt-1">Pasang komponen, cek BIOS, sampai siap dipakai.</p>
+      <div class="bar-bg !bg-white/50"><div class="bar" data-level="85"></div></div>
+    </div>
+    <div class="glass reveal md:col-span-2 rounded-3xl p-7">
+      <h3 class="font-display font-bold text-xl mb-4">Tools yang saya pakai</h3>
+      <!-- Tambah/hapus badge sesuai tools aslimu -->
+      <div class="flex flex-wrap gap-2 font-medium text-sm">
+        <span class="badge">Crimping tool</span><span class="badge">LAN tester</span><span class="badge">Obeng &amp; toolkit PC</span>
+        <span class="badge">Access Point</span><span class="badge">Cisco Packet Tracer</span><span class="badge">Microsoft Office</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROYEK: FILTER + MODAL ===== -->
+<section id="projects" class="py-20">
+  <h2 class="font-display font-bold text-4xl sm:text-5xl mb-6 reveal">Proyek</h2>
+  <div id="filters" class="flex flex-wrap gap-2 mb-8">
+    <button class="chip active" data-filter="all">Semua</button>
+    <button class="chip" data-filter="jaringan">Jaringan</button>
+    <button class="chip" data-filter="hardware">Hardware</button>
+    <button class="chip" data-filter="pkl">PKL</button>
+  </div>
+  <!-- Kartu dibuat otomatis dari array "projects" di script.js -->
+  <div id="projectGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</section>
+
+<!-- ===== PENGALAMAN PKL ===== -->
+<section id="pkl" class="py-20">
+  <h2 class="font-display font-bold text-4xl sm:text-5xl mb-10 reveal">Pengalaman PKL</h2>
+  <div class="grid md:grid-cols-5 gap-5">
+    <div class="glass reveal md:col-span-3 rounded-3xl p-7 border-l-8 !border-l-cobalt">
+      <h3 class="font-display font-bold text-2xl">BBGTK Jawa Barat</h3>
+      <p class="text-cobalt font-bold">Bagian BMN (Barang Milik Negara)</p>
+      <!-- Edit daftar tugas sesuai pekerjaan aslimu -->
+      <ul class="mt-4 space-y-2 list-disc pl-5 text-ink/80">
+        <li>Berperan aktif membantu pengelolaan data BMN.</li>
+        <li>Membantu pendataan dan pengecekan aset kantor.</li>
+        <li>Menerapkan skill TKJ saat ada kebutuhan teknis di kantor.</li>
+      </ul>
+    </div>
+    <div class="reveal md:col-span-2 bg-mint rounded-3xl p-7 -rotate-1">
+      <h3 class="font-display font-bold text-xl">Sertifikat</h3>
+      <p class="mt-2">Sertifikat PKL BBGTK Jabar.</p>
+      <p class="mt-1 text-ink/60 text-sm">Tambahkan sertifikat lain di sini.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAK ===== -->
+<section id="contact" class="py-20">
+  <h2 class="font-display font-bold text-4xl sm:text-5xl mb-10 reveal">Ayo ngobrol</h2>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="reveal grid gap-3 content-start">
+      <a href="mailto:nnjamhfz@gmail.com" class="magnetic bg-sun rounded-3xl p-5 font-bold">✉️ nnjamhfz@gmail.com</a>
+      <a href="https://wa.me/6287892814383" target="_blank" rel="noopener" class="magnetic bg-mint rounded-3xl p-5 font-bold">💬 WhatsApp 0878-9281-4383</a>
+      <a href="https://instagram.com/mejikuhibiniuu.u" target="_blank" rel="noopener" class="magnetic bg-blush rounded-3xl p-5 font-bold">📸 @mejikuhibiniuu.u</a>
+    </div>
+    <!-- Form statis: saat dikirim akan membuka aplikasi email dengan isi pesan (lihat script.js) -->
+    <form id="contactForm" class="glass reveal rounded-3xl p-6 grid gap-3">
+      <input name="nama" required placeholder="Nama kamu" class="field">
+      <textarea name="pesan" required rows="4" placeholder="Tulis pesan" class="field"></textarea>
+      <button class="magnetic bg-ink text-cream rounded-full py-3.5 font-bold">Kirim pesan</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="text-center text-sm text-ink/60 pt-6 pb-28">© <span id="year"></span> Nizam Abdul Hafidz</footer>
+
+<!-- ===== MODAL DETAIL PROYEK (isinya diisi script.js) ===== -->
+<div id="modal" class="hidden fixed inset-0 z-[60] bg-ink/50 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalBox" class="modal-in bg-cream rounded-[2rem] max-w-lg w-full p-7 relative max-h-[85vh] overflow-y-auto">
+    <button id="modalClose" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ink text-cream font-bold" aria-label="Tutup">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
